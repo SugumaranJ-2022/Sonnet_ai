@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Assistant</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+
+<body>
+  <div class="mobile-overlay" id="mobileOverlay" aria-hidden="true"></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo">SJ</div>
+        <div>
+          <div class="brand-subtitle">Developed by Sugumaran J</div>
+        </div>
+      </div>
+
+      <button class="new-chat-btn" id="newChatBtn" type="button">+ New chat</button>
+
+      <div class="side-block">
+        <div class="side-label">Quick prompts</div>
+        <div class="prompt-list">
+          <button class="mini-prompt" data-prompt="Write a professional email reply." type="button">
+            Email reply
+          </button>
+          <button class="mini-prompt" data-prompt="Create a project roadmap with milestones." type="button">
+            Roadmap
+          </button>
+          <button class="mini-prompt" data-prompt="Explain this topic simply with examples." type="button">
+            Explain simply
+          </button>
+        </div>
+      </div>
+
+      <div class="side-block side-fill">
+        <div class="side-label">Chats</div>
+        <div class="conversation-list" id="conversationList"></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle menu" aria-controls="sidebar"
+            aria-expanded="false">
+            <span class="menu-icon" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+          </button>
+
+          <div>
+            <div class="topbar-title">AI Assistant</div>
+            <div class="topbar-subtitle" id="activeChatTitle">New chat</div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="ghost-btn" id="themeToggleBtn" type="button">🌙 Dark</button>
+          <button class="ghost-btn" id="clearChatsBtn" type="button">Reset</button>
+
+          <select id="modelSelect" class="model-select">
+            <option value="openrouter/auto">Auto Router</option>
+            <option value="openai/gpt-4.1-mini">GPT 4.1 Mini</option>
+            <option value="openai/gpt-4.1">GPT 4.1</option>
+            <option value="anthropic/claude-3.5-sonnet">Claude Sonnet</option>
+          </select>
+        </div>
+      </header>
+
+      <section class="chat-shell">
+        <div class="welcome" id="emptyState">
+          <h1>Where should we start?</h1>
+          <p>Hi, How can I help you today?</p>
+
+          <div class="hero-prompts">
+            <button class="hero-chip" data-prompt="Create a Python project structure for a REST API." type="button">
+              Python REST API
+            </button>
+            <button class="hero-chip" data-prompt="Write a professional project proposal." type="button">
+              Project proposal
+            </button>
+            <button class="hero-chip" data-prompt="Summarize my notes into bullet points." type="button">
+              Summarize notes
+            </button>
+            <button class="hero-chip" data-prompt="Plan a study routine for 30 days." type="button">
+              30-day study plan
+            </button>
+          </div>
+        </div>
+
+        <div class="messages-scroll" id="messagesScroll">
+          <div class="messages" id="messages"></div>
+        </div>
+      </section>
+
+      <footer class="composer-area">
+        <div class="upload-preview" id="uploadPreview"></div>
+
+        <form class="composer" id="chatForm">
+          <label class="icon-btn" for="fileInput" title="Upload file or image">+</label>
+          <input id="fileInput" type="file" multiple accept="image/*,.pdf,.doc,.docx,.txt,.csv,.xlsx,.ppt,.pptx"
+            hidden />
+
+          <textarea id="messageInput" class="composer-input" rows="1" placeholder="Message..."></textarea>
+
+          <button type="submit" class="send-btn" id="sendBtn">→</button>
+        </form>
+
+        <div class="composer-meta">
+          <span>Enter to send · Shift + Enter for new line</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    window.APP_CONFIG = {
+      defaultModel: "{{ default_model }}",
+      appName: "{{ app_name }}"
+    };
+  </script>
+  <script src="/static/js/app.js"></script>
+</body>
+
+</html>
